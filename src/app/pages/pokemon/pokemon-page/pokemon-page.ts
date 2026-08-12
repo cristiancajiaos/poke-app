@@ -8,10 +8,11 @@ import { I18nPluralPipe, TitleCasePipe } from '@angular/common';
 import { Loading } from '../../../shared/loading/loading';
 import { PokemonAbility } from './pokemon-ability/pokemon-ability';
 import { PokemonMove } from './pokemon-move/pokemon-move';
+import { PokemonBasicStat } from './pokemon-basic-stat/pokemon-basic-stat';
 
 @Component({
   selector: 'app-pokemon-page',
-  imports: [TitleCasePipe, Loading, PokemonAbility, I18nPluralPipe, PokemonMove],
+  imports: [TitleCasePipe, Loading, PokemonAbility, I18nPluralPipe, PokemonMove, PokemonBasicStat],
   templateUrl: './pokemon-page.html',
   styleUrl: './pokemon-page.css',
 })
