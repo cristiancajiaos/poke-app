@@ -1,18 +1,22 @@
-<div class="container mx-auto p-2">
-  <div class="border-2 w-full shadow-2xs p-2 my-2">
-    <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 text-center">
-      <div class="p-2">
-        1
+<section class="pokemons-page">
+  <div class="container mx-auto p-2">
+    @if (pokemonResource.isLoading()) {
+      <div class="w-full h-full flex justify-center">
+        <span class="loading loading-spinner loading-xl"></span>
       </div>
-      <div class="p-2">
-        2
+    }
+    @if (pokemonResource.hasValue()) {
+      <div class="border-2 w-full shadow-2xs p-2 my-2">
+        <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 text-center">
+          @for (pokemon of pokemonResource.value(); track pokemon.name) {
+            <a [routerLink]="['/pokemon', pokemon.name]">
+              <div class="p-2 mb-2">
+                {{ pokemon.name | titlecase }}
+              </div>
+            </a>
+          }
+        </div>
       </div>
-      <div class="p-2">
-        3
-      </div>
-      <div class="p-2">
-        4
-      </div>
-    </div>
+    }
   </div>
-</div>
+</section>

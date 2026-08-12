@@ -1,9 +1,29 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { PokemonService } from '../../../services/pokemon-service';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { JsonPipe, TitleCasePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-pokemons-page',
-  imports: [],
+  imports: [JsonPipe, TitleCasePipe, RouterLink],
   templateUrl: './pokemons-page.html',
   styleUrl: './pokemons-page.css',
 })
-export class PokemonsPage {}
+export class PokemonsPage {
+
+  private pokemonService = inject(PokemonService);
+
+  offset = signal(0);
+  limit = signal(20);
+
+  pokemonResource = rxResource({
+    params: () => ({
+      offset: this.offset().toString(),
+      limit: this.limit().toString()
+    }),
+    stream: (req) => {
+      return this.pokemonService.getPokemon(req.params.offset, req.params.limit)
+    }
+  })
+}
