@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { environment } from '../../environments/environment.development';
 import { map, Observable } from 'rxjs';
+import { Pokemon } from '../interfaces/pokemon';
 
 @Service()
 export class PokemonService {
@@ -20,5 +21,9 @@ export class PokemonService {
     }).pipe(
       map((res) => res.results)
     )
+  }
+
+  getPokemonById(id: string): Observable<Pokemon> {
+    return this.http.get<Pokemon>(`${environment.baseUrl}/pokemon/${id}`);
   }
 }

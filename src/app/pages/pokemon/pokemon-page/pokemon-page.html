@@ -1,1 +1,43 @@
-<p>pokemon-page works!</p>,
+<section class="pokemon-page">
+  <div class="container p-2">
+    @if (pokemon()) {
+      <section class="pokemon-header mb-4">
+        <h1 class="text-3xl font-bold">#{{ pokemon()?.id }} {{ pokemon()?.name | titlecase }}</h1>
+        <h2>
+          {{ pokemon()?.types!.length | i18nPlural: typesMap() }}:
+          @for (type of pokemon()?.types; track type.slot; let last = $last) {
+            {{ type.type.name }}
+            @if (!$last) {
+              ,
+            }
+          }
+        </h2>
+      </section>
+
+      <section class="basic-stats mb-4">
+        <h2 class="text-2xl font-bold mb-2">Basic Stats</h2>
+        <p>Height: {{ pokemon()?.height }} ft</p>
+        <p>Weight: {{ pokemon()?.weight }} lb</p>
+      </section>
+
+      <section class="abilities mb-4">
+        <h2 class="text-2xl font-bold mb-2">Abilities</h2>
+        @for (ability of pokemon()?.abilities; track $index) {
+          <app-pokemon-ability [ability]="ability"></app-pokemon-ability>
+        }
+      </section>
+
+      <section class="moves mb-4">
+        <h2 class="text-2xl font-bold mb-2">Moves</h2>
+        <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+          @for (move of pokemon()?.moves; track $index) {
+            <app-pokemon-move [move]="move"></app-pokemon-move>
+          }
+        </div>
+      </section>
+    }
+    @if (!pokemon()) {
+      <app-loading></app-loading>
+    }
+  </div>
+</section>
