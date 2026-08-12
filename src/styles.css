@@ -2,3 +2,12 @@
 
 @import 'tailwindcss';
 @plugin "daisyui";
+
+@font-face {
+  font-family: "Bitcount";
+  src: url('../public/assets/fonts/bitcount/BitcountPropSingle_Roman-Medium.ttf');
+}
+
+@theme {
+  --font-bitcount: "Bitcount", sans-serif;
+}
