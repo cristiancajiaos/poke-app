@@ -11,11 +11,9 @@
           }
         </div>
       </div>
+
+      <app-pagination (previousPage)="previousPage($event)" (nextPage)="nextPage($event)">
+      </app-pagination>
     }
   </div>
-
-  <app-pagination
-    (previousPage)="previousPage($event)"
-    (nextPage)="nextPage($event)">
-  </app-pagination>
 </section>
