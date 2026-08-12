@@ -1,16 +1,21 @@
 <section class="pokemons-page">
   <div class="mx-auto p-2">
     @if (pokemonResource.isLoading()) {
-      <app-loading/>
+      <app-loading />
     }
     @if (pokemonResource.hasValue()) {
       <div class="border-2 w-full shadow-2xs p-2 my-2">
         <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 text-center">
           @for (pokemon of pokemonResource.value(); track pokemon.name) {
-            <app-single-pokemon [pokemon]="pokemon"/>
+            <app-single-pokemon [pokemon]="pokemon" />
           }
         </div>
       </div>
     }
   </div>
+
+  <app-pagination
+    (previousPage)="previousPage($event)"
+    (nextPage)="nextPage($event)">
+  </app-pagination>
 </section>

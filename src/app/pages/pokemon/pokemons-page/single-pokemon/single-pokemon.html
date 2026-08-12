@@ -1,5 +1,8 @@
 <section class="single-pokemon">
   <a [routerLink]="['/pokemon', pokemon().name]">
+    <div class="h-25">
+      <!-- Aquí debiese ir una imagen -->
+    </div>
     <div class="p-2 mb-2">
       {{ pokemon().name | titlecase }}
     </div>
