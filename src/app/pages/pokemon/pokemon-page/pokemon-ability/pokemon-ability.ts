@@ -1,10 +1,9 @@
 import { Component, input } from '@angular/core';
 import { Ability } from '../../../../interfaces/pokemon';
-import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-pokemon-ability',
-  imports: [JsonPipe],
+  imports: [],
   templateUrl: './pokemon-ability.html',
   styleUrl: './pokemon-ability.css',
 })
